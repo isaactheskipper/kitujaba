@@ -70,7 +70,7 @@ export default function ProductCard({ product, index = 0 }) {
 
         {flavour ? (
           <p className="product-card__note">
-            Supplied photography · price and packaging are demonstration only
+            Supplied photography · demo price &amp; packaging
           </p>
         ) : null}
       </div>

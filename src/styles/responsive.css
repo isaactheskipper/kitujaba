@@ -1,0 +1,1172 @@
+/* ==========================================================================
+   Kitu Jaba — responsive adjustments
+   Mobile-first overrides from 1024px down, then targeted fixes.
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .site-footer__grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .hero--still .hero__stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: auto;
+    padding-block: 1.25rem 2rem;
+  }
+
+  .hero--still .hero__topline {
+    position: static;
+    order: 0;
+  }
+
+  .hero--still .hero__mega {
+    position: static;
+    order: 1;
+    margin-top: 1.25rem;
+    transform: none;
+    font-size: clamp(4rem, 15vw, 9rem);
+    white-space: normal;
+    animation: none;
+  }
+
+  .hero--still .hero__visual {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: clamp(420px, 56svh, 600px);
+    width: 100%;
+  }
+
+  .hero--still .hero__object {
+    left: 50%;
+    height: 100%;
+    animation: none;
+  }
+
+  .hero--still .hero__object-tag {
+    display: none;
+  }
+
+  .hero--still .hero__oval {
+    left: 50%;
+    top: 43%;
+    width: min(80vw, 520px);
+  }
+
+  .hero--still .hero__mini--left {
+    top: auto;
+    bottom: 16%;
+    height: 26%;
+    animation: none;
+  }
+
+  .hero--still .hero__mini--right {
+    top: auto;
+    bottom: 10%;
+    height: 30%;
+    animation: none;
+  }
+
+  .hero--still .hero__copy {
+    position: static;
+    order: 3;
+    width: 100%;
+    max-width: 48rem;
+    animation: none;
+  }
+
+  .hero--still .hero__lineup {
+    position: static;
+    order: 4;
+    width: 150px;
+    margin-top: 0.5rem;
+    transform: none;
+  }
+
+  .showcase__stage {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .split,
+  .closing__inner,
+  .story-hero__inner,
+  .contact-layout,
+  .cart-layout,
+  .checkout-layout,
+  .product {
+    grid-template-columns: 1fr;
+  }
+
+  .split--reverse .split__media {
+    order: 0;
+  }
+
+  .editorial-grid,
+  .principle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editorial-grid > *:nth-child(2n) .editorial-card {
+    border-right: 0;
+  }
+
+  .product__media,
+  .cart-summary,
+  .checkout-summary {
+    position: static;
+  }
+
+  .story-block {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 5rem var(--gutter) 3rem;
+    background: var(--surface-page);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease-out);
+  }
+
+  .site-nav[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-nav__link {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--burgundy-900);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
+
+  .cart-trigger__label {
+    display: none;
+  }
+
+  .cart-trigger {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero--still .hero__topline {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hero--still .hero__edition {
+    text-align: left;
+  }
+
+  .hero--still .hero__mega {
+    margin-top: 0.75rem;
+    font-size: clamp(3.6rem, 18vw, 6.4rem);
+  }
+
+  .hero--still .hero__visual {
+    height: clamp(360px, 50svh, 480px);
+  }
+
+  .hero--still .hero__mini--left {
+    bottom: 14%;
+    height: 30%;
+  }
+
+  .hero--still .hero__mini--right {
+    bottom: 8%;
+    height: 34%;
+  }
+
+  .hero--still .hero__lede {
+    max-width: 42ch;
+  }
+
+  .hero--still .hero__flavour-of {
+    margin-left: 0;
+  }
+
+  .hero--still .hero__lineup {
+    width: 128px;
+  }
+
+  /* Reduce motion ranges on small screens to prevent overflow */
+  @media (max-width: 480px) {
+    .hero--still .hero__mega {
+      font-size: clamp(3rem, 20vw, 5.5rem);
+    }
+    .hero--still .hero__oval {
+      width: min(90vw, 480px);
+      top: 48%;
+    }
+  }
+
+  .showcase__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 1rem;
+    padding-block: calc(var(--header-height) + 0.75rem) 7.5rem;
+  }
+
+  .showcase__visual {
+    order: -1;
+    min-height: 0;
+  }
+
+  .showcase__plate {
+    width: min(56vw, 330px, 42svh);
+    height: min(48svh, 430px);
+  }
+
+  .showcase__copy {
+    max-width: none;
+    gap: 0.4rem;
+  }
+
+  .showcase__description {
+    font-size: var(--text-base);
+    max-width: 44ch;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .showcase__name {
+    font-size: clamp(2.2rem, 9.5vw, 3.4rem);
+  }
+
+  .showcase__fineprint {
+    display: none;
+  }
+
+  .showcase__progress {
+    padding-bottom: 1rem;
+  }
+
+  .showcase__step {
+    padding-top: 0.5rem;
+  }
+
+  .showcase__step-name {
+    font-size: var(--text-2xs);
+  }
+
+  .showcase__hint {
+    margin-top: 0.6rem;
+  }
+
+  .showcase-static__item {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-static__visual {
+    order: -1;
+  }
+
+  .editorial-grid,
+  .principle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-inverse);
+  }
+
+  .editorial-grid > *:last-child .editorial-card {
+    border-bottom: 0;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-field {
+    min-width: 100%;
+  }
+
+  .filter-group {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-chip {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__inner {
+    row-gap: var(--space-md);
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 21vw, 6.4rem);
+  }
+
+  .hero__tagline {
+    font-size: 1.1rem;
+  }
+
+  .hero__facts {
+    gap: 1rem 1.5rem;
+  }
+
+  .hero__flavours {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero__jump {
+    margin-bottom: 0.25rem;
+  }
+
+  .cart-page-line {
+    grid-template-columns: 76px 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .cart-line {
+    grid-template-columns: 60px 1fr;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 430px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding-inline: 1.15rem;
+  }
+
+  .product-card__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero__actions .btn,
+  .closing__actions .btn,
+  .product__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase__name {
+    font-size: 2rem;
+  }
+
+  .cart-page-line {
+    grid-template-columns: 64px 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero__title-outline {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}
+
+/* ==========================================================================
+   Home hero — pinned scene on tablet and phone
+   The still posters are reserved for prefers-reduced-motion. These rules keep
+   the same scrubbed scene on smaller viewports and adapt its geometry so the
+   bottle, copy and band never collide or clip.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .hero--live .hero__scene {
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
+  }
+
+  .hero--live .hero__stage {
+    min-height: 0;
+    padding-block: 1rem 0;
+  }
+
+  .hero--live .hero__topline {
+    top: 1rem;
+    left: var(--gutter);
+    right: var(--gutter);
+    gap: 1rem;
+  }
+
+  .hero--live .hero__mega-wrap {
+    top: 21%;
+  }
+
+  .hero--live .hero__mega {
+    font-size: clamp(3.8rem, 14vw, 8rem);
+  }
+
+  .hero--live .hero__mega--compact {
+    font-size: clamp(2.5rem, 8.4vw, 5.4rem);
+  }
+
+  .hero--live .hero__object {
+    left: 58%;
+    height: clamp(430px, 72svh, 720px);
+  }
+
+  .hero--live .hero__copy {
+    left: var(--gutter);
+    width: min(32ch, 34vw);
+    bottom: 4.35rem;
+  }
+
+  .hero--live .hero__lede {
+    font-size: var(--text-base);
+  }
+
+  .hero--live .hero__mini--left {
+    height: clamp(112px, 19svh, 178px);
+  }
+
+  .hero--live .hero__mini--right {
+    height: clamp(122px, 21svh, 196px);
+  }
+
+  .hero--live .hero__lineup {
+    width: clamp(108px, 14vw, 148px);
+    bottom: 4.8rem;
+  }
+
+  .hero--live .hero__flavours {
+    gap: 0.55rem 1rem;
+  }
+
+  .hero--live .hero__flavour {
+    font-size: var(--text-xs);
+  }
+}
+
+/* Phone: the copy anchors the bottom, the bottle sits above it and the small
+   bottles flank the word. Everything stays inside one screen. */
+@media (max-width: 639px) {
+  .hero--live .hero__stage {
+    padding-block: 0;
+  }
+
+  .hero--live .hero__topline {
+    top: 0.8rem;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .hero--live .hero__topline .eyebrow {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero--live .hero__edition {
+    max-width: 16ch;
+    font-size: 0.5625rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+  }
+
+  .hero--live .hero__mega-wrap {
+    top: clamp(4.8rem, 13%, 7.2rem);
+  }
+
+  .hero--live .hero__mega {
+    font-size: clamp(3.2rem, 17vw, 5.4rem);
+  }
+
+  .hero--live .hero__mega--compact {
+    font-size: clamp(2rem, 10.5vw, 3.4rem);
+  }
+
+  .hero--live .hero__visual {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .hero--live .hero__object {
+    left: 50%;
+    top: clamp(6rem, 16%, 9rem);
+    bottom: auto;
+    height: clamp(255px, 37svh, 360px);
+  }
+
+  .hero--live .hero__object-tag {
+    display: none;
+  }
+
+  .hero--live .hero__oval-wrap {
+    left: 50%;
+    top: 48%;
+    width: min(92vw, 440px);
+  }
+
+  .hero--live .hero__mini--left {
+    left: 6px;
+    top: 36%;
+    bottom: auto;
+    height: clamp(66px, 9.5svh, 94px);
+  }
+
+  .hero--live .hero__mini--right {
+    right: 6px;
+    top: 31%;
+    bottom: auto;
+    height: clamp(72px, 10.5svh, 102px);
+  }
+
+  .hero--live .hero__copy {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 4.55rem;
+    width: auto;
+    max-width: none;
+    padding-right: 4.5rem;
+  }
+
+  .hero--live .hero__flavour-line {
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+
+  .hero--live .hero__flavour-of {
+    margin-left: auto;
+    font-size: 0.5625rem;
+  }
+
+  .hero--live .hero__lede {
+    margin-top: 0.55rem;
+    max-width: 34ch;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .hero--live .hero__actions {
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+
+  .hero--live .hero__actions .btn {
+    flex: 0 1 auto;
+    min-height: 42px;
+    padding: 0.5rem 0.8rem;
+    font-size: var(--text-2xs);
+  }
+
+  .hero--live .hero__fineprint {
+    margin-top: 0.55rem;
+    max-width: 38ch;
+    font-size: 0.625rem;
+    line-height: 1.4;
+  }
+
+  .hero--live .hero__lineup {
+    right: 0;
+    bottom: 4.55rem;
+    width: 64px;
+    padding: 0.25rem;
+  }
+
+  .hero--live .hero__lineup figcaption {
+    display: none;
+  }
+
+  /* Compact band: the three flavours on one row, the journey link beneath. */
+  .hero--live .hero__flavours {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding-block: 0.45rem 0.5rem;
+  }
+
+  .hero--live .hero__flavour-list {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .hero--live .hero__flavour {
+    gap: 0.35rem;
+    padding-block: 0.15rem;
+    font-size: var(--text-2xs);
+  }
+
+  .hero--live .hero__flavour-index {
+    letter-spacing: 0.08em;
+  }
+
+  .hero--live .hero__flavour-swatch {
+    width: 9px;
+    height: 9px;
+  }
+
+  .hero--live .hero__jump {
+    align-self: flex-end;
+    padding-bottom: 1px;
+    font-size: var(--text-2xs);
+  }
+}
+
+/* Very small phones: make the copy leaner rather than letting it run into the
+   bottle or the band. */
+@media (max-width: 374px) {
+  .hero--live .hero__object {
+    top: 5.6rem;
+    height: clamp(230px, 34svh, 300px);
+  }
+
+  .hero--live .hero__copy {
+    bottom: 4.85rem;
+    padding-right: 3.7rem;
+  }
+
+  .hero--live .hero__lede {
+    font-size: 0.75rem;
+  }
+
+  .hero--live .hero__fineprint {
+    display: none;
+  }
+
+  .hero--live .hero__lineup {
+    bottom: 4.85rem;
+    width: 54px;
+  }
+
+  .hero--live .hero__flavour-list {
+    gap: 0.2rem;
+  }
+
+  .hero--live .hero__flavour {
+    gap: 0.25rem;
+    font-size: 0.625rem;
+  }
+
+  .hero--live .hero__flavour-name {
+    white-space: nowrap;
+  }
+
+  .hero--live .hero__flavour-index {
+    font-size: 0.5625rem;
+  }
+
+  .hero--live .hero__flavour-swatch {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hero--live .hero__jump {
+    font-size: 0.625rem;
+  }
+}
+
+/* Short landscape phones: keep the scene usable by shrinking the word and
+   hiding the supporting copy, rather than letting a tall stack overflow. */
+@media (max-height: 540px) and (max-width: 1023px) and (orientation: landscape) {
+  .hero--live .hero__scene {
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
+  }
+
+  .hero--live .hero__topline {
+    top: 0.55rem;
+  }
+
+  .hero--live .hero__edition {
+    display: none;
+  }
+
+  .hero--live .hero__mega-wrap {
+    top: 18%;
+  }
+
+  .hero--live .hero__mega {
+    font-size: clamp(2.8rem, 11vw, 5.2rem);
+  }
+
+  .hero--live .hero__mega--compact {
+    font-size: clamp(1.9rem, 6.6vw, 3.4rem);
+  }
+
+  .hero--live .hero__object {
+    left: 66%;
+    top: auto;
+    bottom: 0;
+    height: clamp(220px, 78svh, 380px);
+  }
+
+  .hero--live .hero__copy {
+    left: var(--gutter);
+    right: auto;
+    bottom: 3.3rem;
+    width: min(38ch, 44vw);
+    padding-right: 0;
+  }
+
+  .hero--live .hero__lede,
+  .hero--live .hero__fineprint {
+    display: none;
+  }
+
+  .hero--live .hero__flavour-line {
+    font-size: 0.9rem;
+  }
+
+  .hero--live .hero__actions {
+    margin-top: 0.45rem;
+  }
+
+  .hero--live .hero__mini--left {
+    left: 6px;
+    top: 34%;
+    bottom: auto;
+    height: clamp(54px, 13svh, 82px);
+  }
+
+  .hero--live .hero__mini--right {
+    right: 6px;
+    top: 26%;
+    bottom: auto;
+    height: clamp(58px, 14svh, 88px);
+  }
+
+  .hero--live .hero__lineup {
+    display: none;
+  }
+
+  .hero--live .hero__flavours {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.35rem;
+  }
+
+  .hero--live .hero__flavour-list {
+    gap: 0.35rem 0.75rem;
+  }
+
+  .hero--live .hero__jump {
+    align-self: auto;
+  }
+}
+
+/* ==========================================================================
+   Flavours page — pinned flavour scene
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .flavour-scene__stage {
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1rem, 3vh, 2rem) clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  .flavour-scene__bottle-layer img {
+    height: clamp(320px, 52svh, 560px);
+  }
+
+  .flavour-scene__name {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+  }
+
+  .flavour-scene__description {
+    max-width: 40ch;
+  }
+}
+
+/* Phone: bottle above the copy, both centred in the pinned frame. */
+@media (max-width: 767px) {
+  .flavour-scene__stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding-block: 0.75rem 0;
+  }
+
+  .flavour-scene__visual-stack {
+    order: -1;
+    flex: 0 0 auto;
+  }
+
+  .flavour-scene__copy-stack {
+    flex: 0 0 auto;
+  }
+
+  .flavour-scene__bottle-layer img {
+    height: clamp(170px, 30svh, 300px);
+  }
+
+  .flavour-scene__name {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+  }
+
+  .flavour-scene__description {
+    margin-top: 0.55rem;
+    max-width: 46ch;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .flavour-scene__price {
+    margin-top: 0.65rem;
+    font-size: var(--text-lg);
+  }
+
+  .flavour-scene__actions {
+    margin-top: 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .flavour-scene__actions .btn {
+    min-height: 38px;
+    padding: 0.4rem 0.7rem;
+    font-size: var(--text-2xs);
+    gap: 0.4rem;
+  }
+
+  .flavour-scene__rail {
+    justify-content: flex-start;
+    gap: 0.4rem 0.6rem;
+    padding-block: 0.5rem 0.55rem;
+  }
+
+  .flavour-scene__rail .showcase__hint {
+    display: none;
+  }
+
+  .flavour-scene__rail .showcase__rail {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .flavour-scene__rail .showcase__step {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .flavour-scene__rail .showcase__step-index,
+  .flavour-scene__rail .showcase__step-name {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .flavour-scene__stage {
+    gap: 0.25rem;
+    padding-block: 0.55rem 0;
+  }
+
+  .flavour-scene__bottle-layer img {
+    height: clamp(150px, 27svh, 240px);
+  }
+
+  .flavour-scene__name {
+    font-size: 1.65rem;
+  }
+
+  .flavour-scene__description {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .flavour-scene__actions .btn {
+    flex: 1 1 100%;
+    min-height: 36px;
+    font-size: 0.625rem;
+  }
+
+  .flavour-scene__rail .showcase__step {
+    padding: 0.25rem 0.45rem;
+  }
+
+  .flavour-scene__rail .showcase__step-index,
+  .flavour-scene__rail .showcase__step-name {
+    font-size: 0.625rem;
+  }
+}
+
+/* Short phones (e.g. 320x568): the pinned frame has less height than the
+   content, so tighten the rhythm instead of letting the actions run into the
+   flavour rail. Kept after the 320-wide rules so it wins at 320x568. */
+@media (max-width: 767px) and (max-height: 620px) {
+  .flavour-scene__stage {
+    gap: 0.2rem;
+    padding-block: 0.4rem 0;
+  }
+
+  .flavour-scene__bottle-layer img {
+    height: clamp(104px, 23svh, 150px);
+  }
+
+  .flavour-scene__name {
+    font-size: 1.45rem;
+  }
+
+  .flavour-scene__description {
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .flavour-scene__price {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .flavour-scene__actions {
+    margin-top: 0.4rem;
+    gap: 0.3rem;
+  }
+
+  .flavour-scene__actions .btn {
+    min-height: 32px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.625rem;
+    gap: 0.3rem;
+  }
+
+  .flavour-scene__rail {
+    padding-block: 0.3rem;
+  }
+
+  .flavour-scene__rail .showcase__rail {
+    gap: 0.25rem;
+  }
+
+  .flavour-scene__rail .showcase__step {
+    padding: 0.2rem 0.45rem;
+  }
+
+  .flavour-scene__rail .showcase__step-index,
+  .flavour-scene__rail .showcase__step-name {
+    font-size: 0.625rem;
+  }
+}
+
+/* Very short phones (320x480 and similar): one more step down so the scene
+   still clears the rail. */
+@media (max-width: 767px) and (max-height: 520px) {
+  .flavour-scene__bottle-layer img {
+    height: clamp(80px, 19svh, 128px);
+  }
+
+  .flavour-scene__actions .btn {
+    min-height: 30px;
+  }
+}
+
+/* Short landscape: two columns again, with a compact rail, so the bottle and
+   copy stay on one screen. */
+@media (max-height: 540px) and (max-width: 1023px) and (orientation: landscape) {
+  .flavour-scene__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.5rem 0;
+  }
+
+  .flavour-scene__visual-stack {
+    order: 0;
+  }
+
+  .flavour-scene__bottle-layer img {
+    height: clamp(160px, 68svh, 280px);
+  }
+
+  .flavour-scene__name {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+  }
+
+  .flavour-scene__description {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .flavour-scene__price {
+    margin-top: 0.4rem;
+  }
+
+  .flavour-scene__actions {
+    margin-top: 0.5rem;
+  }
+
+  .flavour-scene__actions .btn {
+    min-height: 34px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.625rem;
+  }
+
+  .flavour-scene__rail {
+    padding-block: 0.35rem;
+  }
+
+  .flavour-scene__rail .showcase__hint {
+    display: none;
+  }
+
+  .flavour-scene__rail .showcase__rail {
+    gap: 0.35rem;
+  }
+
+  .flavour-scene__rail .showcase__step {
+    padding: 0.25rem 0.55rem;
+  }
+
+  .flavour-scene__rail .showcase__step-index,
+  .flavour-scene__rail .showcase__step-name {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ==========================================================================
+   Flavours page — product cards
+   Two tiles per row on phones (and a calmer two-up tablet grid), scoped so
+   other product grids keep their own layout.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .flavour-shop .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .flavour-shop .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .flavour-shop .product-card__media--cutout img {
+    padding: 6% 10%;
+  }
+
+  .flavour-shop .product-card__body {
+    gap: 0.3rem;
+    padding: 0.75rem 0.7rem;
+  }
+
+  .flavour-shop .product-card__eyebrow {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .flavour-shop .product-card__name {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .flavour-shop .product-card__meta {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
+  .flavour-shop .product-card__price {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .flavour-shop .product-card__actions {
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+  }
+
+  .flavour-shop .product-card__actions .btn {
+    flex: 1 1 100%;
+    min-height: 36px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.6875rem;
+    gap: 0.35rem;
+  }
+
+  .flavour-shop .product-card__note {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .flavour-shop .product-grid {
+    gap: 0.6rem;
+  }
+
+  .flavour-shop .product-card__body {
+    padding: 0.6rem 0.55rem;
+  }
+
+  .flavour-shop .product-card__name {
+    font-size: 0.9375rem;
+  }
+
+  .flavour-shop .product-card__price {
+    font-size: 0.9375rem;
+  }
+
+  .flavour-shop .product-card__actions .btn {
+    min-height: 34px;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.625rem;
+  }
+}

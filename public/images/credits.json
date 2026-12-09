@@ -1,0 +1,138 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f88548867-960.webp",
+   "files": [
+    "photo-f88548867-500.webp",
+    "photo-f88548867-960.webp",
+    "photo-f88548867-780x975.webp"
+   ],
+   "id": "f88548867",
+   "alt": "Tea picking in Nandi Hills",
+   "by": "Constance Derouin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tea_picking_in_Nandi_Hills.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f187482071-960.webp",
+   "files": [
+    "photo-f187482071-500.webp",
+    "photo-f187482071-960.webp"
+   ],
+   "id": "f187482071",
+   "alt": "Purple Tea Harvest",
+   "by": "Maliqbhai",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Purple_Tea_Harvest.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f63064395-960.webp",
+   "files": [
+    "photo-f63064395-500.webp",
+    "photo-f63064395-960.webp"
+   ],
+   "id": "f63064395",
+   "alt": "Fresh tea",
+   "by": "Kamweti wa Mutu",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_tea.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f64488086.webp",
+   "files": [
+    "photo-f64488086-500.webp",
+    "photo-f64488086-960.webp",
+    "photo-f64488086.webp"
+   ],
+   "id": "f64488086",
+   "alt": "2009.12-363-1125ap tea,processing(withering),stirring Rukuriri Tea Factory,tea-zone N of Embu(C Highlands),KE mon14dec2009-1242h",
+   "by": "Rik Schuiling / TropCrop-TCS",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2009.12-363-1125ap_tea,processing(withering),stirring_Rukuriri_Tea_Factory,tea-zone_N_of_Embu(C_Highlands),KE_mon14dec2009-1242h.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f187551852.webp",
+   "files": [
+    "photo-f187551852-500.webp",
+    "photo-f187551852-960.webp",
+    "photo-f187551852.webp"
+   ],
+   "id": "f187551852",
+   "alt": "Tea Leaves Collection Point",
+   "by": "Maliqbhai",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tea_Leaves_Collection_Point.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f42762.webp",
+   "files": [
+    "photo-f42762-500.webp",
+    "photo-f42762-960.webp",
+    "photo-f42762.webp"
+   ],
+   "id": "f42762",
+   "alt": "Citrus fruits",
+   "by": "Scott Bauer, USDA",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Citrus_fruits.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f12101078.webp",
+   "files": [
+    "photo-f12101078-500.webp",
+    "photo-f12101078-960.webp",
+    "photo-f12101078.webp"
+   ],
+   "id": "f12101078",
+   "alt": "Fresh Ginger",
+   "by": "Miansari66",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Ginger.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f40702526.webp",
+   "files": [
+    "photo-f40702526-500.webp",
+    "photo-f40702526-960.webp",
+    "photo-f40702526.webp"
+   ],
+   "id": "f40702526",
+   "alt": "Mango Ginger Chammanthi by Manoj Karingamadathil",
+   "by": "Manojk",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mango_Ginger_Chammanthi_by_Manoj_Karingamadathil.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f20289911.webp",
+   "files": [
+    "photo-f20289911-500.webp",
+    "photo-f20289911-960.webp",
+    "photo-f20289911.webp"
+   ],
+   "id": "f20289911",
+   "alt": "Kenya Highlands",
+   "by": "Realt0n12",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kenya_Highlands.JPG",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

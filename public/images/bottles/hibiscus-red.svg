@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1920" viewBox="0 0 720 1920">
+  <defs>
+    <linearGradient id="liquidGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#57121E"/>
+      <stop offset="0.18" stop-color="#93293B"/>
+      <stop offset="0.62" stop-color="#93293B"/>
+      <stop offset="1" stop-color="#57121E"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A2436" stop-opacity="0.92"/>
+      <stop offset="0.14" stop-color="#C2414F" stop-opacity="0.55"/>
+      <stop offset="0.38" stop-color="#8A2436" stop-opacity="0.16"/>
+      <stop offset="0.74" stop-color="#8A2436" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#8A2436" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#CBB69C"/>
+      <stop offset="0.22" stop-color="#F0E3CF"/>
+      <stop offset="0.5" stop-color="#F0E3CF" stop-opacity="0.82"/>
+      <stop offset="0.82" stop-color="#CBB69C"/>
+      <stop offset="1" stop-color="#CBB69C"/>
+    </linearGradient>
+    <linearGradient id="labelCurve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.20"/>
+      <stop offset="0.16" stop-color="#000000" stop-opacity="0.04"/>
+      <stop offset="0.46" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="0.78" stop-color="#000000" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="meniscus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#57121E" stop-opacity="0.85"/>
+      <stop offset="0.3" stop-color="#C2414F" stop-opacity="0.75"/>
+      <stop offset="0.7" stop-color="#C2414F" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#57121E" stop-opacity="0.85"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M 292 176 L 292 296 C 292 352 208 372 208 470 L 208 1662 C 208 1718 252 1752 306 1752 L 414 1752 C 468 1752 512 1718 512 1662 L 512 470 C 512 372 428 352 428 296 L 428 176 Z"/></clipPath>
+    <style>
+      @font-face {
+        font-family: 'Bricolage';
+        src: url('file:///home/isaac/kitujaba/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      .kj-label-kicker { font-family: 'Bricolage', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 2.6px; fill: #4A5A50; }
+      .kj-label-brand { font-family: 'Bricolage', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: 1px; fill: #0E3B2A; }
+      .kj-label-code { font-family: 'Bricolage', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 6px; fill: #6A756C; }
+      .kj-label-flavour { font-family: 'Bricolage', sans-serif; font-size: 27px; font-weight: 700; letter-spacing: 0.8px; fill: #10231B; }
+      .kj-label-demo { font-family: 'Bricolage', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 1.7px; fill: #9AA39C; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#bodyClip)">
+    <rect x="180" y="520" width="360" height="1600" fill="url(#liquidGrad)"/>
+    <ellipse cx="360" cy="520" rx="152" ry="16" fill="url(#meniscus)"/>
+    <rect x="180" y="140" width="360" height="1640" fill="url(#glassGrad)"/>
+  </g>
+
+  <path d="M 292 176 L 292 296 C 292 352 208 372 208 470 L 208 1662 C 208 1718 252 1752 306 1752 L 414 1752 C 468 1752 512 1718 512 1662 L 512 470 C 512 372 428 352 428 296 L 428 176 Z" fill="none" stroke="#0A1A13" stroke-opacity="0.24" stroke-width="3"/>
+
+  <g>
+    <rect x="240" y="430" width="30" height="1240" rx="15" fill="url(#shine)" opacity="0.50"/>
+    <rect x="288" y="250" width="14" height="176" rx="7" fill="url(#shine)" opacity="0.36"/>
+    <rect x="474" y="452" width="10" height="1180" rx="5" fill="url(#rim)" opacity="0.50"/>
+  </g>
+
+  
+      <g>
+        <rect x="222" y="906" width="276" height="424" fill="#F3EADB"/>
+        <rect x="222" y="906" width="276" height="424" fill="url(#labelCurve)"/>
+        <rect x="222" y="906" width="276" height="424" fill="none" stroke="rgba(16,35,27,0.16)" stroke-width="2"/>
+        <text x="360" y="1036" text-anchor="middle" class="kj-label-kicker">BOTANICAL BEVERAGE</text>
+        <rect x="268" y="1066" width="184" height="2" fill="#0E3B2A" opacity="0.30"/>
+        <text x="360" y="1146" text-anchor="middle" class="kj-label-brand">KITU JABA</text>
+        <text x="360" y="1196" text-anchor="middle" class="kj-label-code">CONCEPT 03</text>
+        <rect x="268" y="1228" width="184" height="2" fill="#0E3B2A" opacity="0.30"/>
+        <text x="360" y="1278" text-anchor="middle" class="kj-label-flavour">HIBISCUS RED</text>
+        <text x="360" y="1306" text-anchor="middle" class="kj-label-demo">CONCEPT PACKAGING</text>
+      </g>
+
+  <g>
+    <path d="M 284 54 L 436 54 L 428 186 L 292 186 Z" fill="url(#capGrad)"/>
+    <rect x="298.0" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="312.4" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="326.8" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="341.2" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="355.6" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="370.0" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="384.4" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="398.8" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+      <rect x="413.2" y="62" width="3.4" height="116" rx="1.7" fill="#0A1A13" opacity="0.30"/>
+    <path d="M 284 54 L 436 54 L 428 186 L 292 186 Z" fill="none" stroke="#0A1A13" stroke-opacity="0.30" stroke-width="2"/>
+    <ellipse cx="360" cy="56" rx="75" ry="13" fill="#F0E3CF"/>
+    <ellipse cx="360" cy="56" rx="75" ry="13" fill="none" stroke="#0A1A13" stroke-opacity="0.22" stroke-width="2"/>
+    <ellipse cx="360" cy="190" rx="69" ry="9" fill="#0A1A13" opacity="0.18"/>
+  </g>
+</svg>

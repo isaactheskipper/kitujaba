@@ -1,0 +1,1943 @@
+/* --------------------------------------------------------------------------
+   Hero — composed poster: oversized flavour type, cut-out bottle, colour field
+   -------------------------------------------------------------------------- */
+
+.hero--stage {
+  position: relative;
+}
+
+/* The last chapter's "See the range" lands on the concept range; keep its top
+   line clear of the sticky header. */
+#featured-range {
+  scroll-margin-top: calc(var(--header-height) + 0.5rem);
+}
+
+/* One flavour, one full screen. The three chapters sit in normal document
+   flow — no sticky stage, no pinning — so the browser scrolls them like any
+   other content. Each panel carries its own colour, ink and accent. */
+.hero__panel {
+  --hero-bg: var(--burgundy-950);
+  --hero-ink: var(--ivory-50);
+  --hero-accent: var(--lime-400);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  min-height: 100svh;
+  scroll-margin-top: calc(var(--header-height) + 0.5rem);
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      46% 52% at 56% 58%,
+      color-mix(in srgb, var(--hero-bg) 82%, var(--hero-ink)),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 70% at 50% 0%,
+      color-mix(in srgb, var(--hero-ink) 7%, transparent),
+      transparent 58%
+    );
+  pointer-events: none;
+}
+
+.hero__oval-wrap {
+  position: absolute;
+  left: 56%;
+  top: 52%;
+  z-index: 0;
+  width: min(56vw, 760px);
+  aspect-ratio: 0.78;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero__oval {
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+  border-radius: 50%;
+}
+
+.hero__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.hero__topline {
+  position: absolute;
+  top: clamp(1.5rem, 3vw, 2.25rem);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* The eyebrow's global inverse colour is ivory, which disappears on the two
+   pale chapters. Tie it to the chapter's own ink instead. */
+.hero__topline .eyebrow {
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+}
+
+.hero__edition {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: right;
+  color: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+}
+
+.hero__mega-wrap {
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  z-index: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero__mega {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 15.5vw, 14.5rem);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.065em;
+  color: var(--hero-ink);
+  /* Transforms: centring belongs to .hero__mega-wrap, the opacity entrance to
+     the display line (Motion), and the continuous marquee to .hero__mega-run
+     below — no element carries two, so nothing is ever overwritten. */
+}
+
+/* Two-word names need a smaller display size on the wide layout so they stay a
+   readable word rather than an endless wall of letters. The stacked phone and
+   tablet layout keeps the responsive size. */
+@media (min-width: 1024px) {
+  .hero__panel--passion-mojito .hero__mega,
+  .hero__panel--pineapple-mint .hero__mega {
+    font-size: clamp(3.4rem, 9.5vw, 9rem);
+  }
+}
+
+/* Continuous left-to-right drift of the oversized word. Four identical copies
+   sit in the track; shifting by exactly one copy per loop (-25%) reads as an
+   endless rightward slide with no visible reset. Pure CSS, so it starts the
+   moment the page renders — no scrolling involved. */
+.hero__mega-run {
+  display: inline-flex;
+  animation: hero-mega-marquee 26s linear infinite;
+}
+
+@keyframes hero-mega-marquee {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.hero__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__object {
+  position: absolute;
+  left: 56%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(500px, calc(100svh - 170px), 790px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Entrance wrapper — keeps Motion's transform away from .hero__object (which
+   owns the centring transform) and away from .hero__bottle (which carries the
+   CSS float). */
+.hero__float {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.hero__object::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  z-index: -1;
+  width: 78%;
+  height: 32px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.52), transparent 78%);
+}
+
+.hero__bottle {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 34px 42px rgba(0, 0, 0, 0.5));
+  /* The one continuous hero loop: a slow bob on the image itself, so the
+     layout never shifts and the centring transform is untouched. */
+  animation: hero-bottle-float 7s ease-in-out infinite;
+}
+
+.hero__object-tag {
+  position: absolute;
+  left: 100%;
+  bottom: 26%;
+  margin-left: 0.9rem;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   The shared bottle stage: one main bottle, held in the same place on the
+   screen while the scroll changes the flavour.
+   --------------------------------------------------------------------------
+   The chapters keep their own ground, oversized word, copy, mini bottles and
+   lineup; only the main bottle leaves them, so the flavour change is the one
+   thing that moves.
+
+   --hero-p is the scroll progress through the hero (0 to 1), written once a
+   frame by one passive listener; --hero-c1 and --hero-c2 are the two panel
+   boundaries and --hero-travel is how far the hero scrolls while the bottle
+   is held. The stage is moved with a transform, not pinned with CSS, and no
+   scroll timeline is used: the page scrolls exactly as it always did. */
+
+.hero__bottle-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 100svh;
+  pointer-events: none;
+  transform: translateY(calc(var(--hero-p, 0) * var(--hero-travel, 0px)));
+}
+
+.hero__bottle-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The dissolve: ±6% of the travel around each boundary, so the bottle changes
+   flavour exactly as the ground wipes over to the next chapter. */
+.hero__bottle-layer--cocktail {
+  opacity: clamp(0, calc((var(--hero-c1, 0.25) + 0.06 - var(--hero-p, 0)) / 0.12), 1);
+}
+
+.hero__bottle-layer--passion-mojito {
+  opacity: calc(
+    clamp(0, calc((var(--hero-p, 0) - var(--hero-c1, 0.25) + 0.06) / 0.12), 1) *
+      clamp(0, calc((var(--hero-c2, 0.75) + 0.06 - var(--hero-p, 0)) / 0.12), 1)
+  );
+}
+
+.hero__bottle-layer--pineapple-mint {
+  opacity: clamp(0, calc((var(--hero-p, 0) - var(--hero-c2, 0.75) + 0.06) / 0.12), 1);
+}
+
+.hero__mini {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: auto;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+  transition: transform 0.32s var(--ease-out);
+  border-radius: var(--radius-pill);
+}
+
+.hero__mini img {
+  height: 100%;
+  width: auto;
+}
+
+.hero__mini-float {
+  display: block;
+  height: 100%;
+}
+
+.hero__mini:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 10px;
+}
+
+.hero__mini--left {
+  left: 0;
+  top: 27%;
+  height: clamp(130px, 22svh, 210px);
+  transform: rotate(-9deg);
+}
+
+.hero__mini--left:hover {
+  transform: rotate(-5deg) translateY(-6px);
+}
+
+.hero__mini--right {
+  right: 0;
+  top: 17%;
+  height: clamp(140px, 24svh, 232px);
+  transform: rotate(8deg);
+}
+
+.hero__mini--right:hover {
+  transform: rotate(4deg) translateY(-6px);
+}
+
+.hero__copy {
+  position: absolute;
+  left: 0;
+  bottom: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 4;
+  width: min(34ch, 31vw);
+}
+/* On the Cocktail chapter the flavour band sits at the panel's bottom edge
+   (removed from the flex flow so the bottle stays level with the other
+   chapters). Push the copy's bottom edge clear of it so the fineprint never
+   overlaps the band. */
+.hero__panel--cocktail .hero__copy {
+  bottom: 4.5rem;
+}
+
+.hero__flavour-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.hero__flavour-number {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--hero-accent);
+}
+
+.hero__flavour-of {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+}
+
+.hero__lede {
+  margin-top: 0.85rem;
+  max-width: 34ch;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--hero-ink) 85%, transparent);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: var(--space-md);
+}
+
+.hero__fineprint {
+  margin-top: 1rem;
+  max-width: 36ch;
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--hero-ink) 80%, transparent);
+}
+
+/* Buttons follow each chapter's own field: a filled button in the flavour's
+   accent, and an outlined button in the chapter's ink. */
+.hero__panel .btn--primary {
+  --btn-bg: var(--hero-accent);
+  --btn-fg: var(--hero-bg);
+  --btn-border: var(--hero-accent);
+}
+
+.hero__panel .btn--primary:hover {
+  --btn-bg: color-mix(in srgb, var(--hero-accent) 86%, var(--hero-ink));
+  --btn-border: color-mix(in srgb, var(--hero-accent) 86%, var(--hero-ink));
+}
+
+.hero__panel .btn--ghost-inverse {
+  --btn-fg: var(--hero-ink);
+  --btn-border: color-mix(in srgb, var(--hero-ink) 32%, transparent);
+}
+
+.hero__panel .btn--ghost-inverse:hover {
+  --btn-bg: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+  --btn-border: var(--hero-ink);
+}
+
+.hero__lineup {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 4;
+  width: clamp(128px, 12vw, 168px);
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 20%, transparent);
+  background: color-mix(in srgb, var(--hero-bg) 86%, var(--hero-ink));
+  transform: rotate(-2deg);
+}
+
+.hero__lineup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__lineup figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) 82%, transparent);
+}
+
+.hero__band {
+  /* Removed from the panel's flex flow so it never shrinks the stage on the
+     Cocktail chapter: every chapter's stage must be the same height so the
+     bottle lands at the same screen position when each section scrolls into
+     view. Absolutely placed at the panel's bottom edge instead. */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+
+.hero__flavours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 0.9rem;
+}
+
+.hero__flavour-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.hero__flavour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+  transition:
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+
+.hero__flavour:hover,
+.hero__flavour[aria-current='true'] {
+  color: var(--hero-ink);
+  border-bottom-color: var(--hero-accent);
+}
+
+.hero__flavour-index {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+}
+
+.hero__flavour-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent);
+  background: var(--swatch, var(--burgundy-700));
+}
+
+.hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--hero-ink) 28%, transparent);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+  transition:
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+
+.hero__jump:hover {
+  color: var(--hero-accent);
+  border-bottom-color: var(--hero-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Hero motion — one continuous loop, on the bottle image only
+   -------------------------------------------------------------------------- */
+
+@keyframes hero-bottle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Reduced motion: the bottle bob and the mega marquee stop (global.css also
+   neutralises transitions). The full four-copy track stays in place, so the
+   frozen frame still reads as the same oversized poster type. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__bottle {
+    animation: none;
+  }
+
+  .hero__mini,
+  .hero__mini:hover {
+    transition: none;
+  }
+
+  /* Stop the drift, but keep the full track: the frozen frame still reads as
+     the oversized poster type, with the word visible either side of the bottle
+     instead of hidden behind it. */
+  .hero__mega-run {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero — one pinned scene, three flavours
+   -------------------------------------------------------------------------- */
+
+/* The scene's ground, ink and accent are registered so they can be
+   transitioned. When the flavour changes, the whole frame moves to the new
+   colour in one move instead of cutting, and everything drawn from those
+   three colours — the glow, the type, the buttons — moves with it. */
+@property --hero-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1a0d0f;
+}
+
+@property --hero-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fbf7ef;
+}
+
+@property --hero-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b8f04a;
+}
+
+.hero--stage {
+  position: relative;
+}
+
+/* The live section: one scroll section that gives the pinned scene room for
+   three flavours. The scene itself never moves from its place on the screen. */
+.hero--live {
+  height: calc(100svh * 3);
+}
+
+/* The last chapter's "See the range" lands on the concept range; keep its top
+   line clear of the sticky header. */
+#featured-range {
+  scroll-margin-top: calc(var(--header-height) + 0.5rem);
+}
+
+/* One frame. The pinned scene and the still posters share every rule below:
+   the same ground, the same word, the same bottle and the same copy. */
+.hero__scene,
+.hero__stop {
+  --hero-bg: var(--burgundy-950);
+  --hero-ink: var(--ivory-50);
+  --hero-accent: var(--lime-400);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background-color: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+/* The pinned scene: one frame, held in place under the header while the scroll
+   changes the flavour. */
+.hero__scene {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 1;
+  height: calc(100svh - var(--header-height));
+  transition:
+    color 300ms var(--ease-out),
+    --hero-bg 300ms var(--ease-out),
+    --hero-ink 300ms var(--ease-out),
+    --hero-accent 300ms var(--ease-out);
+  animation: hero-scene-in 600ms var(--ease-out) both;
+}
+
+/* The still poster: one flavour, one full screen, in normal document flow. */
+.hero__stop {
+  min-height: 100svh;
+  scroll-margin-top: calc(var(--header-height) + 0.5rem);
+}
+
+@keyframes hero-scene-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      46% 52% at 56% 58%,
+      color-mix(in srgb, var(--hero-bg) 82%, var(--hero-ink)),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 70% at 50% 0%,
+      color-mix(in srgb, var(--hero-ink) 7%, transparent),
+      transparent 58%
+    );
+  pointer-events: none;
+}
+
+.hero__oval-wrap {
+  position: absolute;
+  left: 56%;
+  top: 52%;
+  z-index: 0;
+  width: min(56vw, 760px);
+  aspect-ratio: 0.78;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero__oval {
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+  border-radius: 50%;
+}
+
+.hero__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.hero__topline {
+  position: absolute;
+  top: clamp(1.5rem, 3vw, 2.25rem);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* The eyebrow's global inverse colour is ivory, which disappears on the two
+   pale chapters. Tie it to the chapter's own ink instead. */
+.hero__topline .eyebrow {
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+}
+
+.hero__edition {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: right;
+  color: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+}
+
+.hero__mega-wrap {
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  z-index: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  /* The three flavour words share one place on the screen. The grid puts them
+     in the same cell, so the track keeps the width of the widest word and
+     every word stays centred inside it. */
+  display: grid;
+}
+
+.hero__mega {
+  grid-area: 1 / 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 15.5vw, 14.5rem);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.065em;
+  color: var(--hero-ink);
+  /* Transforms: the word's place on the screen belongs to .hero__mega-wrap,
+     the swap to the display line and the continuous marquee to
+     .hero__mega-run below — no element carries two, so nothing is ever
+     overwritten. */
+}
+
+/* Two-word names need a smaller display size on the wide layout so they stay a
+   readable word rather than an endless wall of letters. The stacked phone and
+   tablet layout keeps the responsive size. */
+@media (min-width: 1024px) {
+  .hero__mega--compact {
+    font-size: clamp(3.4rem, 9.5vw, 9rem);
+  }
+}
+
+/* Continuous left-to-right drift of the oversized word. Four identical copies
+   sit in the track; shifting by exactly one copy per loop (-25%) reads as an
+   endless rightward slide with no visible reset. Pure CSS, so it starts the
+   moment the page renders — no scrolling involved. */
+.hero__mega-run {
+  display: inline-flex;
+  animation: hero-mega-marquee 26s linear infinite;
+}
+
+@keyframes hero-mega-marquee {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.hero__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__object {
+  position: absolute;
+  left: 56%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(500px, calc(100svh - 170px), 790px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Entrance wrapper — keeps Motion's transform away from .hero__object (which
+   owns the centring transform) and away from .hero__bottle (which carries the
+   CSS float). */
+.hero__float {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.hero__object::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  z-index: -1;
+  width: 78%;
+  height: 32px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.52), transparent 78%);
+}
+
+.hero__bottle {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 34px 42px rgba(0, 0, 0, 0.5));
+  /* The one continuous hero loop: a slow bob on the image itself, so the
+     layout never shifts and the centring transform is untouched. */
+  animation: hero-bottle-float 7s ease-in-out infinite;
+}
+
+.hero__object-tag {
+  position: absolute;
+  left: 100%;
+  bottom: 26%;
+  margin-left: 0.9rem;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   The bottle stage: one place on the screen, three bottles that take turns
+   standing in it.
+
+   The stage is the pinned frame's own layer, so the bottle never moves from
+   where it stands. The three bottles are all mounted and take turns through
+   the shared swap states below, so the image is never re-fetched mid-scroll.
+   -------------------------------------------------------------------------- */
+
+.hero__bottle-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero__bottle-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The swap: one beat per flavour change.
+
+   The outgoing flavour leaves (150ms), the ground and ink move to the new
+   flavour (300ms), and the incoming flavour arrives over the next 340ms.
+   Every layer of the frame reads the same three states, so the bottle, the
+   word, the copy and the small bottles change together and only one flavour
+   is on screen at a time. */
+.hero__scene {
+  --hero-swap-out: 150ms;
+  --hero-swap-in: 340ms;
+  --hero-swap-delay: 150ms;
+}
+
+.hero__scene .hero__swap {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--hero-swap-out) var(--ease-in),
+    transform var(--hero-swap-out) var(--ease-in);
+}
+
+.hero__scene .hero__swap[data-state='active'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--hero-swap-in) var(--ease-out) var(--hero-swap-delay),
+    transform var(--hero-swap-in) var(--ease-out) var(--hero-swap-delay);
+}
+
+.hero__scene .hero__swap[data-state='past'] {
+  opacity: 0;
+  transform: translateY(-26px);
+}
+
+.hero__mini {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: auto;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+  transition: transform 0.32s var(--ease-out);
+  border-radius: var(--radius-pill);
+}
+
+/* One layer per flavour for the small bottles: they show the other two
+   flavours of the range, so they change with the scene. */
+.hero__mini-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__mini img {
+  height: 100%;
+  width: auto;
+}
+
+.hero__mini-float {
+  display: block;
+  height: 100%;
+}
+
+.hero__mini:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 10px;
+}
+
+.hero__mini--left {
+  left: 0;
+  top: 27%;
+  height: clamp(130px, 22svh, 210px);
+  transform: rotate(-9deg);
+}
+
+.hero__mini--left:hover {
+  transform: rotate(-5deg) translateY(-6px);
+}
+
+.hero__mini--right {
+  right: 0;
+  top: 17%;
+  height: clamp(140px, 24svh, 232px);
+  transform: rotate(8deg);
+}
+
+.hero__mini--right:hover {
+  transform: rotate(4deg) translateY(-6px);
+}
+
+.hero__copy {
+  position: absolute;
+  left: 0;
+  bottom: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 4;
+  width: min(34ch, 31vw);
+}
+
+/* The band runs along the bottom of the frame, so the copy always clears it
+   and the fineprint never sits across it. */
+.hero__scene .hero__copy {
+  bottom: 4.5rem;
+}
+
+/* In the still layout only the first poster carries the band. */
+.hero__stop:first-child .hero__copy {
+  bottom: 4.5rem;
+}
+
+.hero__flavour-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.hero__flavour-number {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--hero-accent);
+}
+
+.hero__flavour-of {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) 72%, transparent);
+}
+
+.hero__lede {
+  margin-top: 0.85rem;
+  max-width: 34ch;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--hero-ink) 85%, transparent);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: var(--space-md);
+}
+
+.hero__fineprint {
+  margin-top: 1rem;
+  max-width: 36ch;
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--hero-ink) 80%, transparent);
+}
+
+/* Buttons follow the frame's own field: a filled button in the flavour's
+   accent, and an outlined button in the frame's ink. */
+.hero .btn--primary {
+  --btn-bg: var(--hero-accent);
+  --btn-fg: var(--hero-bg);
+  --btn-border: var(--hero-accent);
+}
+
+.hero .btn--primary:hover {
+  --btn-bg: color-mix(in srgb, var(--hero-accent) 86%, var(--hero-ink));
+  --btn-border: color-mix(in srgb, var(--hero-accent) 86%, var(--hero-ink));
+}
+
+.hero .btn--ghost-inverse {
+  --btn-fg: var(--hero-ink);
+  --btn-border: color-mix(in srgb, var(--hero-ink) 32%, transparent);
+}
+
+.hero .btn--ghost-inverse:hover {
+  --btn-bg: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+  --btn-border: var(--hero-ink);
+}
+
+.hero__lineup {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 4;
+  width: clamp(128px, 12vw, 168px);
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 20%, transparent);
+  background: color-mix(in srgb, var(--hero-bg) 86%, var(--hero-ink));
+  transform: rotate(-2deg);
+}
+
+/* The band runs along the bottom of the frame: the range photograph sits
+   above it instead of across it. */
+.hero__scene .hero__lineup,
+.hero__stop:first-child .hero__lineup {
+  bottom: 4.75rem;
+}
+
+.hero__lineup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__lineup figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--hero-ink) 82%, transparent);
+}
+
+.hero__band {
+  /* Removed from the frame's flex flow so it never shrinks the stage: the
+     bottle has to land in the same place on the screen for every flavour.
+     Absolutely placed at the frame's bottom edge instead. */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+
+.hero__flavours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 0.9rem;
+}
+
+.hero__flavour-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.hero__flavour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+  transition:
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+
+.hero__flavour:hover,
+.hero__flavour[aria-current='true'] {
+  color: var(--hero-ink);
+  border-bottom-color: var(--hero-accent);
+}
+
+.hero__flavour-index {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+}
+
+.hero__flavour-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent);
+  background: var(--swatch, var(--burgundy-700));
+}
+
+.hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--hero-ink) 28%, transparent);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+  transition:
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+
+.hero__jump:hover {
+  color: var(--hero-accent);
+  border-bottom-color: var(--hero-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Hero motion — one continuous loop, on the bottle image only
+   -------------------------------------------------------------------------- */
+
+@keyframes hero-bottle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Reduced motion: the bottle bob and the mega marquee stop (global.css also
+   neutralises transitions). The full four-copy track stays in place, so the
+   frozen frame still reads as the same oversized poster type. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__bottle {
+    animation: none;
+  }
+
+  .hero__mini,
+  .hero__mini:hover {
+    transition: none;
+  }
+
+  /* Stop the drift, but keep the full track: the frozen frame still reads as
+     the oversized poster type, with the word visible either side of the bottle
+     instead of hidden behind it. */
+  .hero__mega-run {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Flavour showcase — shared pieces used by the static list
+   -------------------------------------------------------------------------- */
+
+.showcase__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.showcase__price small {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: var(--space-xs);
+}
+
+.showcase__actions .btn--ghost-inverse {
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.showcase__actions .btn--ghost-inverse:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Static flavour showcase
+   -------------------------------------------------------------------------- */
+
+.showcase-static-section {
+  background: var(--surface-page);
+}
+
+.showcase-static {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.showcase-static__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--radius-md);
+}
+
+/* Flavour palettes live here (mirroring src/data/flavours.js) so that a card
+   can be a MotionReveal, which takes no inline style. */
+.showcase-static__item--cocktail {
+  background: var(--burgundy-800);
+  color: var(--ivory-50);
+}
+
+.showcase-static__item--passion-mojito {
+  background: var(--lime-400);
+  color: var(--burgundy-800);
+}
+
+.showcase-static__item--pineapple-mint {
+  background: var(--ivory-50);
+  color: var(--burgundy-800);
+}
+
+.showcase-static__copy {
+  max-width: 46ch;
+}
+
+.showcase-static__copy .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.showcase-static__copy .display-md {
+  margin-top: 0;
+}
+
+.showcase-static__copy p {
+  margin-top: 0.75rem;
+  max-width: 46ch;
+}
+
+.showcase-static__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  min-height: clamp(300px, 42vw, 460px);
+}
+
+.showcase-static__visual img {
+  width: auto;
+  height: min(52vh, 440px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.28));
+}
+
+/* Focus visibility on the flavoured (lime / ivory / burgundy) items */
+.showcase-static__item :focus-visible {
+  outline-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky flavour-scroll showcase
+   -------------------------------------------------------------------------- */
+
+.showcase-scroll-section {
+  min-height: calc(100svh + 400px - var(--header-height));
+}
+
+.showcase-scroll-section .section-head {
+  justify-content: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.showcase__sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  align-self: start;
+}
+
+.showcase__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.showcase__copy {
+  max-width: 46ch;
+}
+
+.showcase__visual {
+  display: grid;
+  place-items: center;
+}
+
+.showcase__visual img {
+  width: auto;
+  max-height: 50vh;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.28));
+}
+
+.showcase__progress {
+  margin-top: var(--space-md);
+}
+
+.showcase__hint {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 1rem;
+}
+
+.showcase__rail {
+  display: flex;
+  gap: 1rem;
+}
+
+.showcase__step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+
+.showcase__step:hover {
+  background: rgba(26, 13, 15, 0.06);
+}
+
+.showcase__step--active {
+  background: var(--burgundy-900);
+  color: var(--ivory-50);
+  border-color: var(--burgundy-900);
+}
+
+.showcase__step-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.showcase__step-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .showcase__stage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .showcase__visual {
+    order: -1;
+  }
+
+  .showcase__copy {
+    max-width: none;
+  }
+
+  .showcase__progress {
+    margin-top: var(--space-md);
+  }
+
+  .showcase__rail {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .showcase__step {
+    padding: 0.4rem 0.75rem;
+    font-size: var(--text-xs);
+  }
+
+  .showcase__step-index {
+    font-size: var(--text-xs);
+  }
+
+  .showcase__step-name {
+    font-size: var(--text-xs);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Range footer
+   -------------------------------------------------------------------------- */
+
+.range-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--line-soft);
+}
+
+.range-foot .micro {
+  max-width: 62ch;
+}
+
+/* --------------------------------------------------------------------------
+   Split editorial
+   -------------------------------------------------------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.split--reverse .split__media {
+  order: 2;
+}
+
+.split__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-sunk);
+  aspect-ratio: 4 / 5;
+}
+
+.split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split__body {
+  display: grid;
+  gap: var(--space-md);
+  align-content: center;
+}
+
+.split__points {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.split__point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.split__point-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(62, 31, 35, 0.08);
+  color: var(--burgundy-700);
+  flex: 0 0 auto;
+}
+
+.split__point-title {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--text-base);
+}
+
+.split__point-copy {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.section--dark .split__point-copy,
+.section--deep .split__point-copy {
+  color: var(--ink-inverse-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Collection editorial cards
+   -------------------------------------------------------------------------- */
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-inverse);
+}
+
+.editorial-grid > * {
+  min-width: 0;
+}
+
+.editorial-card {
+  display: grid;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: 0;
+  border-right: 1px solid var(--line-inverse);
+  background: transparent;
+  transition: box-shadow 0.24s var(--ease-out);
+}
+
+.editorial-grid > *:last-child .editorial-card {
+  border-right: 0;
+}
+
+.editorial-card:hover {
+  box-shadow: inset 0 2px 0 var(--lime-400);
+}
+
+.editorial-card__index {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--lime-400);
+}
+
+.editorial-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.editorial-card__copy {
+  font-size: var(--text-sm);
+  color: var(--ink-inverse-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Closing call to action
+   -------------------------------------------------------------------------- */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  background: var(--burgundy-900);
+  color: var(--ink-inverse);
+}
+
+.closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 90% at 18% 100%, rgba(184, 240, 74, 0.16), transparent 62%);
+}
+
+.closing__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.closing__title {
+  color: var(--ivory-50);
+  max-width: 16ch;
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-lg);
+}
+
+.closing__panel {
+  border: 1px solid var(--line-inverse);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: rgba(5, 23, 15, 0.4);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Pinned flavour scene — continuous scroll crossfade
+   --------------------------------------------------------------------------
+   The component writes six numbers to `.hero__scene` once a frame:
+   --hero-w0/1/2 (the three layer weights) and --hero-y0/1/2 / --hero-s0/1/2
+   (the matching drift and scale). Every layer of the frame reads the same
+   numbers, so the ground, bottle, word, mini bottles and copy crossfade as a
+   single scene rather than as separate timed animations. */
+
+.hero__ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--hero-bg);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hero--live .hero__scene {
+  --hero-w0: 1;
+  --hero-w1: 0;
+  --hero-w2: 0;
+  --hero-tw0: 1;
+  --hero-tw1: 0;
+  --hero-tw2: 0;
+  --hero-y0: 0px;
+  --hero-y1: 10px;
+  --hero-y2: 10px;
+  --hero-s0: 1;
+  --hero-s1: 0.985;
+  --hero-s2: 0.985;
+}
+
+/* The ground layers are full-bleed: they crossfade but never drift or scale. */
+.hero--live .hero__scene > .hero__ground[data-layer='0'] {
+  opacity: var(--hero-w0);
+}
+
+.hero--live .hero__scene > .hero__ground[data-layer='1'] {
+  opacity: var(--hero-w1);
+}
+
+.hero--live .hero__scene > .hero__ground[data-layer='2'] {
+  opacity: var(--hero-w2);
+}
+
+/* The old scroll-pan on the bottle stage is not used by the scrubbed scene. */
+.hero--live .hero__scene .hero__bottle-stage {
+  height: auto;
+  transform: none;
+}
+
+/* One crossfade for every content layer, scrubbed rather than timed. The
+   small drift and scale are what make the bottle change feel physical; they
+   are driven by the same weights as the opacity so reversing the scroll
+   reverses the motion exactly. */
+.hero--live .hero__scene .hero__swap {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  transform-origin: 50% 100%;
+  transition: none;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.hero--live .hero__scene .hero__swap[data-layer='0'] {
+  opacity: var(--hero-w0);
+  transform: translate3d(0, var(--hero-y0), 0) scale(var(--hero-s0));
+}
+
+.hero--live .hero__scene .hero__swap[data-layer='1'] {
+  opacity: var(--hero-w1);
+  transform: translate3d(0, var(--hero-y1), 0) scale(var(--hero-s1));
+}
+
+.hero--live .hero__scene .hero__swap[data-layer='2'] {
+  opacity: var(--hero-w2);
+  transform: translate3d(0, var(--hero-y2), 0) scale(var(--hero-s2));
+}
+
+/* The copy and the word use their own, shorter handoff weights. The drift and
+   scale stay the same, so they still move with the rest of the scene. */
+.hero--live .hero__scene .hero__swap--text[data-layer='0'] {
+  opacity: var(--hero-tw0);
+}
+
+.hero--live .hero__scene .hero__swap--text[data-layer='1'] {
+  opacity: var(--hero-tw1);
+}
+
+.hero--live .hero__scene .hero__swap--text[data-layer='2'] {
+  opacity: var(--hero-tw2);
+}
+
+/* A layer that is only a sliver visible during the crossfade must not take a
+   click or a tab stop from the flavour that is actually on screen. */
+.hero--live .hero__scene .hero__mini-layer[inert] {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Flavours page — continuous pinned flavour scene
+   --------------------------------------------------------------------------
+   The shared scrubber writes --flavour-w0..2 (layer weights), --flavour-tw0..2
+   (copy weights) and --flavour-y/s0..2 (drift and scale) to `.flavour-scene`.
+   The ground, bottle and copy all read the same numbers, so they crossfade as
+   one scene. The scene is sticky inside `.flavour-scroll`, which supplies the
+   scroll distance. */
+
+.flavour-stage {
+  position: relative;
+}
+
+.flavour-scroll {
+  position: relative;
+  height: calc(100svh * 3);
+}
+
+.flavour-scroll--still {
+  height: auto;
+}
+
+.flavour-scene {
+  --flavour-w0: 1;
+  --flavour-w1: 0;
+  --flavour-w2: 0;
+  --flavour-tw0: 1;
+  --flavour-tw1: 0;
+  --flavour-tw2: 0;
+  --flavour-y0: 0px;
+  --flavour-y1: 10px;
+  --flavour-y2: 10px;
+  --flavour-s0: 1;
+  --flavour-s1: 0.985;
+  --flavour-s2: 0.985;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header-height));
+  overflow: clip;
+  isolation: isolate;
+  background: var(--flavour-bg);
+  color: var(--flavour-ink);
+  transition: color 300ms var(--ease-out);
+}
+
+.flavour-scene__ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, var(--layer-bg), var(--layer-bg-end));
+  will-change: opacity;
+}
+
+.flavour-scene > .flavour-scene__ground[data-layer='0'] {
+  opacity: var(--flavour-w0);
+}
+
+.flavour-scene > .flavour-scene__ground[data-layer='1'] {
+  opacity: var(--flavour-w1);
+}
+
+.flavour-scene > .flavour-scene__ground[data-layer='2'] {
+  opacity: var(--flavour-w2);
+}
+
+.flavour-scene__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: 0;
+  padding-block: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 2.5vh, 2rem);
+}
+
+.flavour-scene__copy-stack {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.flavour-scene__copy-layer {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 46ch;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  transform-origin: 0 50%;
+  transition: none;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.flavour-scene__copy-layer[data-layer='0'] {
+  opacity: var(--flavour-tw0);
+  transform: translate3d(0, var(--flavour-y0), 0) scale(var(--flavour-s0));
+}
+
+.flavour-scene__copy-layer[data-layer='1'] {
+  opacity: var(--flavour-tw1);
+  transform: translate3d(0, var(--flavour-y1), 0) scale(var(--flavour-s1));
+}
+
+.flavour-scene__copy-layer[data-layer='2'] {
+  opacity: var(--flavour-tw2);
+  transform: translate3d(0, var(--flavour-y2), 0) scale(var(--flavour-s2));
+}
+
+.flavour-scene__visual-stack {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.flavour-scene__bottle-layer {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  transform-origin: 50% 100%;
+  transition: none;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.flavour-scene__bottle-layer[data-layer='0'] {
+  opacity: var(--flavour-w0);
+  transform: translate3d(0, var(--flavour-y0), 0) scale(var(--flavour-s0));
+}
+
+.flavour-scene__bottle-layer[data-layer='1'] {
+  opacity: var(--flavour-w1);
+  transform: translate3d(0, var(--flavour-y1), 0) scale(var(--flavour-s1));
+}
+
+.flavour-scene__bottle-layer[data-layer='2'] {
+  opacity: var(--flavour-w2);
+  transform: translate3d(0, var(--flavour-y2), 0) scale(var(--flavour-s2));
+}
+
+.flavour-scene__bottle-layer img {
+  width: auto;
+  height: clamp(360px, 56svh, 620px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.3));
+}
+
+.flavour-scene__code {
+  color: color-mix(in srgb, currentColor 74%, transparent);
+}
+
+.flavour-scene__name {
+  margin-top: 0.4rem;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.flavour-scene__description {
+  margin-top: 0.9rem;
+  max-width: 44ch;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.55;
+  color: color-mix(in srgb, currentColor 86%, transparent);
+}
+
+.flavour-scene__price {
+  margin-top: 1rem;
+}
+
+.flavour-scene__actions {
+  margin-top: 1.1rem;
+}
+
+.flavour-scene__rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  padding-block: clamp(0.7rem, 1.4vh, 1rem);
+  border-top: 1px solid color-mix(in srgb, var(--flavour-ink) 20%, transparent);
+}
+
+.flavour-scene__rail .showcase__hint {
+  margin: 0;
+  color: color-mix(in srgb, var(--flavour-ink) 72%, transparent);
+}
+
+.flavour-scene__rail .showcase__step {
+  color: inherit;
+  border-color: color-mix(in srgb, var(--flavour-ink) 28%, transparent);
+}
+
+.flavour-scene__rail .showcase__step:hover {
+  background: color-mix(in srgb, var(--flavour-ink) 10%, transparent);
+}
+
+.flavour-scene__rail .showcase__step--active {
+  background: var(--flavour-ink);
+  color: var(--flavour-bg);
+  border-color: var(--flavour-ink);
+}

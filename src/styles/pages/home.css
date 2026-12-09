@@ -327,12 +327,19 @@
 
 .hero__flavour-line {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  font-weight: 650;
-  line-height: 1;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.hero__flavour-name {
+  display: block;
+  max-width: 100%;
 }
 
 .hero__flavour-number {
@@ -343,7 +350,7 @@
 }
 
 .hero__flavour-of {
-  margin-left: auto;
+  margin-left: 0;
   font-family: var(--font-body);
   font-size: var(--text-2xs);
   font-weight: 500;
@@ -957,12 +964,19 @@
 
 .hero__flavour-line {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  font-weight: 650;
-  line-height: 1;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.hero__flavour-name {
+  display: block;
+  max-width: 100%;
 }
 
 .hero__flavour-number {
@@ -973,7 +987,7 @@
 }
 
 .hero__flavour-of {
-  margin-left: auto;
+  margin-left: 0;
   font-family: var(--font-body);
   font-size: var(--text-2xs);
   font-weight: 500;
@@ -1737,6 +1751,7 @@
 
 .flavour-stage {
   position: relative;
+  padding-top: 0;
 }
 
 .flavour-scroll {

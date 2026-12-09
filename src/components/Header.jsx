@@ -46,7 +46,10 @@ export default function Header() {
         </div>
       </div>
 
-      <header className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}`}>
+      <header
+        className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}`}
+        data-menu-open={menuOpen ? 'true' : 'false'}
+      >
         <div className="wrap site-header__inner">
           <Link to="/" className="wordmark" aria-label={`${siteConfig.brandName} home`}>
             {siteConfig.brandName}

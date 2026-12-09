@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { flavours } from '../data/flavours';
 import { assetUrl } from '../utils/assetUrl';
@@ -48,15 +48,6 @@ const RANGE_IMAGE = {
   alt: 'The three Kitu Jaba bottles — Passion Mojito, Pineapple Mint and Cocktail — photographed together on a reflective table',
   width: 1170,
   height: 1022,
-};
-
-const HERO_LEDE = {
-  cocktail:
-    'A deep crimson pour and the loudest colour on the table. The bottle is real; the prices, packaging and recipes are part of the concept.',
-  'passion-mojito':
-    'A warm amber pour with a name that points to passion fruit and mint. The bottle is real; the prices and packaging are part of the concept.',
-  'pineapple-mint':
-    'A golden pour with a name that points to pineapple and mint. The bottle is real; the prices and packaging are part of the concept.',
 };
 
 /**
@@ -212,46 +203,20 @@ function HeroMini({ flavour, side, reduceMotion, delay = 0, entrance = false }) 
   );
 }
 
-/** The flavour line, the lede, the two buttons and the fine print. */
-function HeroCopyBody({ flavour, index, onJump }) {
-  const next = flavours[index + 1];
-  const isLast = !next;
-
+/** The flavour name, the shop link and the fine print. */
+function HeroCopyBody({ flavour, index }) {
   return (
     <>
       <p className="hero__flavour-line">
         <span className="hero__flavour-number">{String(index + 1).padStart(2, '0')}</span>
-        {flavour.name}
+        <span className="hero__flavour-name">{flavour.name}</span>
         <span className="hero__flavour-of">of three</span>
       </p>
-      <p className="hero__lede">{HERO_LEDE[flavour.id]}</p>
       <div className="hero__actions">
-        <Link to="/shop" className="btn btn--primary">
+        <a href="#featured-range" className="btn btn--primary">
           Shop the range
           <ArrowRight className="btn__icon" size={16} strokeWidth={2} aria-hidden="true" />
-        </Link>
-        {isLast ? (
-          <a href="#featured-range" className="btn btn--ghost-inverse">
-            <ArrowDown className="btn__icon" size={16} strokeWidth={2} aria-hidden="true" />
-            See the range
-          </a>
-        ) : (
-          <a
-            href={`#flavour-${next.id}`}
-            className="btn btn--ghost-inverse"
-            onClick={
-              onJump
-                ? (event) => {
-                    event.preventDefault();
-                    onJump(index + 1);
-                  }
-                : undefined
-            }
-          >
-            <ArrowDown className="btn__icon" size={16} strokeWidth={2} aria-hidden="true" />
-            Walk the flavours
-          </a>
-        )}
+        </a>
       </div>
       <p className="hero__fineprint">
         Three publicly identified flavours. Prices, ingredients and delivery are
@@ -505,7 +470,7 @@ function HeroScene({ flavour, index, reduceMotion, onJump }) {
             }}
             inert={itemIndex !== index}
           >
-            <HeroCopyBody flavour={item} index={itemIndex} onJump={onJump} />
+            <HeroCopyBody flavour={item} index={itemIndex} />
           </div>
         ))}
 

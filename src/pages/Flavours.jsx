@@ -15,24 +15,6 @@ export default function Flavours() {
 
   return (
     <>
-      <section className="page-head">
-        <div className="wrap">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Flavours</span>
-          </nav>
-          <p className="eyebrow">The flavour journey</p>
-          <h1 className="display display-lg" style={{ maxWidth: '18ch', marginTop: '0.75rem' }}>
-            Three flavours, three colours.
-          </h1>
-          <p className="lede" style={{ marginTop: '1rem' }}>
-            Each flavour is shown in its own colour with the supplied bottle photograph. Nothing is
-            skipped, nothing jumps.
-          </p>
-        </div>
-      </section>
-
       <FlavorShowcase />
 
       <section className="section flavour-shop" aria-labelledby="flavour-shop-heading">

@@ -103,14 +103,9 @@ export default function FlavorShowcase() {
       id="flavour-journey"
       aria-labelledby="flavour-showcase-heading"
     >
-      <div className="wrap">
-        <div className="section-head">
-          <p className="eyebrow">The flavour journey</p>
-          <h2 id="flavour-showcase-heading" className="display display-md section-head__title">
-            The range, one bottle at a time.
-          </h2>
-        </div>
-      </div>
+      <h1 id="flavour-showcase-heading" className="visually-hidden">
+        The three Kitu Jaba flavours
+      </h1>
 
       <div
         className={`flavour-scroll${isStatic ? ' flavour-scroll--still' : ''}`}

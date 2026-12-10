@@ -83,10 +83,10 @@ export default function OurStory() {
           <div className="story-block__body">
             <div className="story-media">
               <img
-                src={assetUrl('/images/photo-f88548867-780x975.webp')}
-                alt="Tea pickers gathering leaves on a hillside in the Nandi Hills, Kenya"
-                width={780}
-                height={975}
+                src={assetUrl('/images/products/passion-mojito-450ml.jpg')}
+                alt="Kitu Jaba Passion Mojito bottles photographed with passion fruit and mint"
+                width={1080}
+                height={1080}
                 loading="lazy"
                 decoding="async"
               />
@@ -98,10 +98,9 @@ export default function OurStory() {
               sold to the people who live there.
             </p>
             <p className="copy">
-              The photography in this proposal is licensed material from the Kenyan
-              highlands, used to show the editorial shape of the site. Once the brand approves a
-              direction, these frames are replaced with Kitu Jaba's own photography of its own
-              supply chain.
+              The photography shown here is Kitu Jaba&rsquo;s own supplied product photography. It
+              shows the range rather than the supply chain; once the brand shares production and
+              sourcing frames, those can replace it.
             </p>
           </div>
         </div>

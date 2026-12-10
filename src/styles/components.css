@@ -1062,3 +1062,92 @@ textarea.field__control {
   font-size: var(--text-sm);
   box-shadow: var(--shadow-lg);
 }
+
+/* --------------------------------------------------------------------------
+   Loader
+   --------------------------------------------------------------------------
+   One word, one line. Burgundy field, cream display type, a single lime rule.
+   Nothing else competes with the wordmark. */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--burgundy-950);
+  color: var(--ivory-50);
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.loader--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 1.35rem);
+  text-align: center;
+}
+
+.loader__wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 11vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--ivory-50);
+  animation: loader-wordmark-in 700ms var(--ease-out) both;
+}
+
+.loader__rule {
+  display: block;
+  width: clamp(56px, 16vw, 96px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime-400);
+  transform-origin: center;
+  animation: loader-rule 1.8s ease-in-out infinite;
+}
+
+@keyframes loader-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    letter-spacing: 0.14em;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.02em;
+  }
+}
+
+@keyframes loader-rule {
+  0%,
+  100% {
+    transform: scaleX(0.35);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader__wordmark,
+  .loader__rule {
+    animation: none;
+    transition: none;
+  }
+}
+

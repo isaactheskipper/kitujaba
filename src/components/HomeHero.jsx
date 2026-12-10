@@ -83,9 +83,20 @@ function HeroGlow({ reduceMotion, delay = 0 }) {
   );
 }
 
-/** The oversized flavour word behind the bottle, drifting across the frame. */
+/**
+ * The oversized flavour word behind the bottle.
+ *
+ * The pinned scene uses a continuous marquee: four identical copies of the
+ * name, each carrying a trailing space so the repeats read as words rather
+ * than a fused blob. The track shifts left by exactly one copy per loop, so
+ * the pattern at the end of the cycle matches the start and there is no jump.
+ *
+ * The reduced-motion layout (no `layer`) renders the name once and never
+ * animates it.
+ */
+const MARQUEE_COPIES = 4;
+
 function HeroMega({ flavour, layer, delay = 0, reduceMotion }) {
-  const track = [0, 1, 2, 3].map((copy) => <span key={copy}>{flavour.name}</span>);
   const className = `hero__mega${isCompactName(flavour.name) ? ' hero__mega--compact' : ''}`;
 
   if (layer === undefined) {
@@ -99,7 +110,7 @@ function HeroMega({ flavour, layer, delay = 0, reduceMotion }) {
         transition={{ duration: reduceMotion ? 0 : 0.9, ease: HERO_EASE, delay }}
         aria-hidden="true"
       >
-        <span className="hero__mega-run">{track}</span>
+        <span className="hero__mega-run">{flavour.name}</span>
       </motion.p>
     );
   }
@@ -113,7 +124,13 @@ function HeroMega({ flavour, layer, delay = 0, reduceMotion }) {
       style={{ color: flavour.text }}
       aria-hidden="true"
     >
-      <span className="hero__mega-run">{track}</span>
+      <span className="hero__mega-run">
+        {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
+          <span className="hero__mega-word" key={copy}>
+            {flavour.name}
+          </span>
+        ))}
+      </span>
     </p>
   );
 }
@@ -204,7 +221,7 @@ function HeroMini({ flavour, side, reduceMotion, delay = 0, entrance = false }) 
 }
 
 /** The flavour name and the shop link. */
-function HeroCopyBody({ flavour, index }) {
+function HeroCopyBody({ flavour }) {
   return (
     <>
       <p className="hero__flavour-line">{flavour.name}</p>
@@ -337,7 +354,7 @@ function HeroStop({ flavour, index, reduceMotion }) {
               : { duration: 0.8, ease: HERO_EASE, delay: delay + 0.4 }
           }
         >
-          <HeroCopyBody flavour={flavour} index={index} />
+          <HeroCopyBody flavour={flavour} />
         </motion.div>
 
         <HeroLineup reduceMotion={reduceMotion} delay={delay + 0.5} />
@@ -462,7 +479,7 @@ function HeroScene({ flavour, index, reduceMotion, onJump }) {
             }}
             inert={itemIndex !== index}
           >
-            <HeroCopyBody flavour={item} index={itemIndex} />
+            <HeroCopyBody flavour={item} />
           </div>
         ))}
 

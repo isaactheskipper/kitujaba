@@ -529,16 +529,16 @@
   }
 
   .hero--live .hero__mega {
-    font-size: clamp(3.8rem, 14vw, 8rem);
+    font-size: clamp(3.8rem, 22vw, 10rem);
   }
 
   .hero--live .hero__mega--compact {
-    font-size: clamp(2.5rem, 8.4vw, 5.4rem);
+    font-size: clamp(2.5rem, 12vw, 5.4rem);
   }
 
   .hero--live .hero__object {
     left: 58%;
-    height: clamp(430px, 72svh, 720px);
+    height: clamp(485px, 81.36svh, 814px);
   }
 
   .hero--live .hero__copy {
@@ -604,11 +604,11 @@
   }
 
   .hero--live .hero__mega {
-    font-size: clamp(3.2rem, 17vw, 5.4rem);
+    font-size: clamp(3.2rem, 25vw, 13rem);
   }
 
   .hero--live .hero__mega--compact {
-    font-size: clamp(2rem, 10.5vw, 3.4rem);
+    font-size: clamp(2rem, 13.5vw, 6rem);
   }
 
   .hero--live .hero__visual {
@@ -620,9 +620,9 @@
 
   .hero--live .hero__object {
     left: 50%;
-    top: clamp(9rem, 25%, 13rem);
+    top: clamp(8rem, 22.5%, 12rem);
     bottom: auto;
-    height: clamp(255px, 37svh, 360px);
+    height: clamp(288px, 41.81svh, 407px);
   }
 
   .hero--live .hero__object-tag {
@@ -746,7 +746,7 @@
 @media (max-width: 374px) {
   .hero--live .hero__object {
     top: 8rem;
-    height: clamp(230px, 34svh, 300px);
+    height: clamp(260px, 38.42svh, 339px);
   }
 
   .hero--live .hero__copy {
@@ -798,7 +798,7 @@
 @media (max-width: 360px) {
   .hero--live .hero__object {
     top: 11rem;
-    height: clamp(230px, 34svh, 300px);
+    height: clamp(260px, 38.42svh, 339px);
   }
 }
 
@@ -806,8 +806,8 @@
    the typography above and the copy/band below. */
 @media (max-width: 359px) {
   .hero--live .hero__object {
-    top: 9rem;
-    height: clamp(130px, 28svh, 180px);
+    top: 8rem;
+    height: clamp(147px, 31.64svh, 203px);
   }
 }
 
@@ -832,11 +832,11 @@
   }
 
   .hero--live .hero__mega {
-    font-size: clamp(2.8rem, 11vw, 5.2rem);
+    font-size: clamp(2.8rem, 18vw, 8rem);
   }
 
   .hero--live .hero__mega--compact {
-    font-size: clamp(1.9rem, 6.6vw, 3.4rem);
+    font-size: clamp(1.9rem, 10vw, 4.4rem);
   }
 
   .hero--live .hero__object {
@@ -1342,169 +1342,226 @@
    ========================================================================== */
 
 @media (max-width: 1023px) {
+  :root {
+    /* Clearance the fixed dock needs at the bottom of the viewport:
+       58px pill + 1rem lift + a small breathing gap. */
+    --bottom-nav-clearance: calc(58px + max(1rem, env(safe-area-inset-bottom)) + 0.75rem);
+  }
+
   body {
-    padding-bottom: 72px;
+    padding-bottom: var(--bottom-nav-clearance);
   }
 
   /* ==========================================================================
-     Mobile bottom navigation — compact floating pill
-     ========================================================================== */
+     Mobile bottom navigation — one compact floating dock
+     ==========================================================================
+     The dock is always a single, centred element. Expanded it is a 216px
+     pill with four icons; collapsed it is a 58px circle holding one menu
+     icon. Width, opacity and icon scale animate together, and the centre
+     never moves, so the collapsed control grows out of the expanded dock.
+
+     There is deliberately no second menu button: the menu control only
+     exists visually in the collapsed state. */
 
   .bottom-nav {
     position: fixed;
-    left: max(1rem, env(safe-area-inset-left));
+    left: 50%;
     bottom: max(1rem, env(safe-area-inset-bottom));
     z-index: 100;
-    display: flex;
-    align-items: center;
-    height: 52px;
-    padding: 0 8px;
-    gap: 8px;
-    background: rgba(251, 247, 239, 0.9);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--line-soft);
+    width: 216px;
+    height: 58px;
+    transform: translateX(-50%);
+    background: rgba(251, 247, 239, 0.94);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(26, 13, 15, 0.1);
     border-radius: var(--radius-pill);
-    box-shadow: 0 10px 30px rgba(26, 13, 15, 0.08);
-    width: 300px;
-    transition:
-      width 0.34s var(--ease-out),
-      padding 0.34s var(--ease-out);
+    box-shadow:
+      0 14px 34px rgba(26, 13, 15, 0.14),
+      0 2px 6px rgba(26, 13, 15, 0.06);
+    overflow: hidden;
     pointer-events: auto;
+    transition: width 0.34s var(--ease-out);
   }
 
   .bottom-nav--collapsed {
-    width: 60px;
-    padding: 0;
-  }
-
-  .bottom-nav__toggle {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 1px solid rgba(26, 13, 15, 0.24);
-    color: var(--burgundy-900);
-    cursor: pointer;
-    transition: background-color 0.2s var(--ease-out);
-    flex-shrink: 0;
-  }
-
-  .bottom-nav__toggle:focus-visible {
-    outline: 3px solid var(--burgundy-900);
-    outline-offset: 2px;
-  }
-
-  .bottom-nav__toggle:hover {
-    background: rgba(26, 13, 15, 0.06);
+    width: 58px;
   }
 
   .bottom-nav__items {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    transform: translate(-50%, -50%);
     opacity: 1;
-    transition:
-      opacity 0.34s var(--ease-out),
-      margin-left 0.34s var(--ease-out);
-    margin-left: 8px;
+    transition: opacity 0.2s var(--ease-out);
   }
 
   .bottom-nav--collapsed .bottom-nav__items {
     opacity: 0;
     pointer-events: none;
-    margin-left: 0;
   }
 
   .bottom-nav__item {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 3px;
-    min-width: 0;
-    color: var(--ink-tertiary);
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: color-mix(in srgb, var(--burgundy-900) 72%, transparent);
     text-decoration: none;
-    transition: color 0.2s var(--ease-out);
-    flex-shrink: 0;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+    flex: 0 0 auto;
   }
 
   .bottom-nav__item:focus-visible {
-    outline: 3px solid var(--burgundy-900);
-    outline-offset: 2px;
-    border-radius: var(--radius-xs);
+    outline: 2px solid var(--burgundy-900);
+    outline-offset: -2px;
   }
 
-  .bottom-nav__item--active {
-    color: var(--accent-lime);
+  .bottom-nav__item:hover {
+    background: rgba(26, 13, 15, 0.06);
+    color: var(--burgundy-900);
+  }
+
+  .bottom-nav__item--active,
+  .bottom-nav__item--active:hover {
+    background: var(--lime-400);
+    color: var(--burgundy-950);
   }
 
   .bottom-nav__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transform: scale(1);
+    transition: transform 0.34s var(--ease-out);
   }
 
-  .bottom-nav__label {
-    font-family: var(--font-display);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-
-  .bottom-nav__cart {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 5px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--ink-tertiary);
-    cursor: pointer;
-    transition:
-      background-color 0.2s var(--ease-out),
-      color 0.2s var(--ease-out);
-    flex-shrink: 0;
-  }
-
-  .bottom-nav__cart:focus-visible {
-    outline: 3px solid var(--burgundy-900);
-    outline-offset: 2px;
-  }
-
-  .bottom-nav__cart:hover {
-    background: rgba(26, 13, 15, 0.06);
+  .bottom-nav--collapsed .bottom-nav__icon {
+    transform: scale(0.82);
   }
 
   .bottom-nav__badge {
     position: absolute;
-    top: 6px;
-    right: 2px;
-    width: 14px;
-    height: 14px;
-    min-width: 14px;
+    top: -4px;
+    right: -4px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
     border-radius: var(--radius-pill);
-    background: var(--lime-400);
-    color: var(--burgundy-950);
-    font-size: 0.625rem;
+    background: var(--burgundy-950);
+    color: var(--ivory-50);
+    font-size: 0.5625rem;
     font-weight: 700;
     line-height: 1;
     display: inline-grid;
     place-items: center;
+    box-shadow: 0 0 0 2px rgba(251, 247, 239, 0.95);
+  }
+
+  .bottom-nav__toggle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%) scale(0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--burgundy-900);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.34s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .bottom-nav--collapsed .bottom-nav__toggle {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .bottom-nav__toggle:hover {
+    background: rgba(26, 13, 15, 0.06);
+  }
+
+  .bottom-nav__toggle:focus-visible {
+    outline: 2px solid var(--burgundy-900);
+    outline-offset: -2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .bottom-nav,
-    .bottom-nav__toggle,
     .bottom-nav__items,
-    .bottom-nav__item,
-    .bottom-nav__cart {
+    .bottom-nav__icon,
+    .bottom-nav__toggle {
       transition: none !important;
     }
   }
+
+  /* ------------------------------------------------------------------------
+     The homepage hero reserves the dock's footprint.
+     ------------------------------------------------------------------------
+     The hero frame is exactly one viewport tall and its band is pinned to the
+     bottom edge, which is where the dock floats. Lift the band, the copy, the
+     bottle and the range photograph clear of the dock instead of letting the
+     dock sit on top of the flavour controls. */
+
+  .hero--live .hero__band {
+    bottom: var(--bottom-nav-clearance);
+  }
+
+  .hero--live .hero__copy {
+    bottom: calc(var(--bottom-nav-clearance) + 4.6rem);
+  }
+
+  .hero--live .hero__lineup {
+    bottom: calc(var(--bottom-nav-clearance) + 4.6rem);
+  }
+
+  .hero--live .hero__object {
+    bottom: var(--bottom-nav-clearance);
+  }
+
+  /* The still posters (reduced motion) carry the same band on their first
+     frame, so they get the same clearance. */
+  .hero--still .hero__stop:first-child .hero__band {
+    bottom: var(--bottom-nav-clearance);
+  }
+
+  .hero--still .hero__stop:first-child .hero__copy {
+    bottom: calc(var(--bottom-nav-clearance) + 4.6rem);
+  }
+
+  .hero--still .hero__stop:first-child .hero__lineup {
+    bottom: calc(var(--bottom-nav-clearance) + 4.6rem);
+  }
+
+  .hero--still .hero__stop {
+    padding-bottom: var(--bottom-nav-clearance);
+  }
 }
 
+
+/* Short phones: the fixed dock and the hero band already take a slice of the
+   bottom of the screen. Give the bottle less height on these screens rather
+   than letting it slide under the raised copy. */
+@media (max-width: 639px) and (max-height: 720px) {
+  .hero--live .hero__object {
+    height: clamp(170px, 29.38svh, 249px);
+  }
+}

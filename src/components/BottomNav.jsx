@@ -1,37 +1,42 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Home, Leaf, Menu, ShoppingBag, User } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Home', icon: Home },
-  { to: '/shop', label: 'Shop', icon: Leaf },
-  { to: '/cart', label: 'Cart', icon: ShoppingBag },
-  { to: '/our-story', label: 'Our Story', icon: User },
+  { to: '/', label: 'Home', icon: Home, ariaLabel: 'Home' },
+  { to: '/shop', label: 'Shop', icon: Leaf, ariaLabel: 'Shop' },
+  { to: '/cart', label: 'Cart', icon: ShoppingBag, ariaLabel: 'Cart' },
+  { to: '/our-story', label: 'Our Story', icon: User, ariaLabel: 'Our Story' },
 ];
 
 const MOBILE_BREAKPOINT = 1023;
 const COLLAPSE_THRESHOLD = 24;
-const COLLAPSED_WIDTH = 60;   /* toggle icon only */
-const EXPANDED_WIDTH = 300;   /* full compact pill */
 
 export default function BottomNav() {
   const { count } = useCart();
-  const location = useLocation();
+  const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches
+  );
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
   const activeTo = useCallback(() => {
-    const { pathname } = location;
     if (pathname === '/') return '/';
     for (const link of NAV_LINKS) {
       if (link.to !== '/' && pathname.startsWith(link.to)) return link.to;
     }
     return null;
-  }, [location.pathname]);
+  }, [pathname]);
 
-  const toggle = useCallback(() => setCollapsed((prev) => !prev), []);
+  useEffect(() => {
+    const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    const onChange = () => setIsMobile(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   const onScroll = useCallback(() => {
     if (ticking.current) return;
@@ -44,14 +49,10 @@ export default function BottomNav() {
       if (atTop) {
         setCollapsed(false);
       } else if (Math.abs(delta) > COLLAPSE_THRESHOLD) {
-        if (delta > 0) {
-          setCollapsed(true);
-        } else {
-          setCollapsed(false);
-        }
+        setCollapsed(delta > 0);
       }
 
-      lastScrollY.current = y > 0 ? y : 0;
+      lastScrollY.current = Math.max(0, y);
       ticking.current = false;
     });
   }, []);
@@ -61,7 +62,13 @@ export default function BottomNav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [onScroll]);
 
-  const isMobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
+  // Expanding the dock is a user action, so keep the scroll reference in sync
+  // with where the page is right now. Without this the next tiny scroll can
+  // immediately re-collapse it.
+  const handleToggle = useCallback(() => {
+    lastScrollY.current = Math.max(0, window.scrollY);
+    setCollapsed(false);
+  }, []);
 
   if (!isMobile) return null;
 
@@ -72,49 +79,43 @@ export default function BottomNav() {
       className={`bottom-nav${collapsed ? ' bottom-nav--collapsed' : ''}`}
       aria-label="Primary navigation"
     >
-      <button
-        type="button"
-        className="bottom-nav__toggle"
-        aria-label={collapsed ? 'Open navigation' : 'Close navigation'}
-        aria-expanded={!collapsed}
-        onClick={toggle}
-      >
-        <Menu size={20} strokeWidth={2} aria-hidden="true" />
-      </button>
-
-      <div className="bottom-nav__items">
+      <div className="bottom-nav__items" inert={collapsed} aria-hidden={collapsed}>
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;
           const isActive = active === link.to;
+          const isCart = link.to === '/cart';
           return (
             <NavLink
               key={link.to}
               to={link.to}
               className={`bottom-nav__item${isActive ? ' bottom-nav__item--active' : ''}`}
+              aria-label={
+                isCart ? `Cart, ${count} item${count === 1 ? '' : 's'}` : link.ariaLabel
+              }
               aria-current={isActive ? 'page' : undefined}
-              onClick={() => setCollapsed(false)}
             >
               <span className="bottom-nav__icon">
-                <Icon size={18} strokeWidth={2} aria-hidden="true" />
+                <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
               </span>
-              <span className="bottom-nav__label">{link.label}</span>
+              {isCart && count > 0 ? (
+                <span className="bottom-nav__badge" aria-hidden="true">
+                  {count}
+                </span>
+              ) : null}
             </NavLink>
           );
         })}
-        <button
-          type="button"
-          className="bottom-nav__cart"
-          aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
-          onClick={() => setCollapsed(false)}
-        >
-          <span className="bottom-nav__icon">
-            <ShoppingBag size={18} strokeWidth={2} aria-hidden="true" />
-          </span>
-          {count > 0 ? (
-            <span className="bottom-nav__badge">{count}</span>
-          ) : null}
-        </button>
       </div>
+
+      <button
+        type="button"
+        className="bottom-nav__toggle"
+        aria-label="Open navigation"
+        inert={!collapsed}
+        onClick={handleToggle}
+      >
+        <Menu size={22} strokeWidth={2} aria-hidden="true" />
+      </button>
     </nav>
   );
 }

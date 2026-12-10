@@ -13,10 +13,12 @@ import usePageMeta from '../hooks/usePageMeta';
 
 const LIFESTYLE_IMAGES = {
   harvest: {
-    src: assetUrl('/images/lifestyle/photo-f88548867-780x975.webp'),
-    alt: 'Tea pickers gathering leaves on a hillside in the Nandi Hills, Kenya',
-    width: 780,
-    height: 975,
+    // Supplied Kitu Jaba product photography: the three real bottles on a
+    // reflective outdoor table. The 4:5 frame crops in on the range.
+    src: assetUrl('/images/products/all-flavours.jpg'),
+    alt: 'Three Kitu Jaba bottles — Passion Mojito, Pineapple Mint and Cocktail — photographed together on a reflective outdoor table',
+    width: 1170,
+    height: 1022,
   },
 };
 

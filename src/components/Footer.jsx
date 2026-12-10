@@ -101,7 +101,7 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <div className="site-footer__credits">
-            Photography supplied for concept. Stand-in image CC BY-SA 4.0.
+            Product photography supplied by Kitu Jaba for concept review.
           </div>
           <div className="site-footer__legal">
             <span>© {year} {siteConfig.brandName}. Concept storefront for brand review.</span>

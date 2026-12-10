@@ -83,7 +83,7 @@ function HeroGlow({ reduceMotion, delay = 0 }) {
   );
 }
 
-/** The oversized flavour word, drifting across the frame. */
+/** The oversized flavour word behind the bottle, drifting across the frame. */
 function HeroMega({ flavour, layer, delay = 0, reduceMotion }) {
   const track = [0, 1, 2, 3].map((copy) => <span key={copy}>{flavour.name}</span>);
   const className = `hero__mega${isCompactName(flavour.name) ? ' hero__mega--compact' : ''}`;
@@ -203,25 +203,17 @@ function HeroMini({ flavour, side, reduceMotion, delay = 0, entrance = false }) 
   );
 }
 
-/** The flavour name, the shop link and the fine print. */
+/** The flavour name and the shop link. */
 function HeroCopyBody({ flavour, index }) {
   return (
     <>
-      <p className="hero__flavour-line">
-        <span className="hero__flavour-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="hero__flavour-name">{flavour.name}</span>
-        <span className="hero__flavour-of">of three</span>
-      </p>
+      <p className="hero__flavour-line">{flavour.name}</p>
       <div className="hero__actions">
-        <a href="#featured-range" className="btn btn--primary">
+        <Link to="/shop" className="btn btn--primary">
           Shop the range
           <ArrowRight className="btn__icon" size={16} strokeWidth={2} aria-hidden="true" />
-        </a>
+        </Link>
       </div>
-      <p className="hero__fineprint">
-        Three publicly identified flavours. Prices, ingredients and delivery are
-        demonstration-only.
-      </p>
     </>
   );
 }

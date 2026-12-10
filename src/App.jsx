@@ -1,6 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'motion/react';
 import Header from './components/Header';
+import BottomNav from './components/BottomNav';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
@@ -27,6 +28,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
+      <BottomNav />
       <ScrollToTop />
 
       <motion.main

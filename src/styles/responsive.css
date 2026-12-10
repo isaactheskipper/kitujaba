@@ -635,18 +635,22 @@
     width: min(92vw, 440px);
   }
 
+  /* Phone: enlarge the two floating mini bottles and pull them in from the
+     extreme edges toward the centre, so they flank the centred main bottle
+     instead of hugging the screen sides. They stay on their own side so they
+     never collide with the centre bottle or the copy/CTA stack below. */
   .hero--live .hero__mini--left {
-    left: 6px;
-    top: 36%;
+    left: 20%;
+    top: 33%;
     bottom: auto;
-    height: clamp(66px, 9.5svh, 94px);
+    height: clamp(88px, 14svh, 138px);
   }
 
   .hero--live .hero__mini--right {
-    right: 6px;
-    top: 31%;
+    right: 20%;
+    top: 28%;
     bottom: auto;
-    height: clamp(72px, 10.5svh, 102px);
+    height: clamp(98px, 15svh, 148px);
   }
 
   .hero--live .hero__copy {
